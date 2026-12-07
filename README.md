@@ -276,6 +276,31 @@ WHERE `severity` <= 6;
 DELETE FROM `log`
 WHERE `message` IN (select message from (SELECT message FROM log GROUP BY message ORDER BY COUNT(id) DESC limit 12) as s);
 ```
+### Personal data and GDPR
+
+During a web request, the logs store the url, the referer, the user agent and
+the ip address of the visitor. The ip address is a personal data, so the module
+limits it by default:
+
+- the ip address is truncated (last byte for ipv4, last 80 bits for ipv6), the
+  same anonymization than the web analytics exempted from consent by the CNIL;
+  it can be set to full or none in the config form;
+- the ip address is removed from the logs older than 90 days by a daily task;
+  the number of days can be set in the config form (0 to keep it);
+- the logs themselves are archived or deleted after 180 days by default.
+
+The logs are kept for the security and the maintenance of the site (legitimate
+interest) and only the administrators can read them. Indicate it in the privacy
+policy of the site, for example:
+
+> For the security and the maintenance of the site, the technical events are
+> logged with the address of the page, the browser and a truncated ip address.
+> The ip address is removed after 90 days and the logs are deleted after 180
+> days. Only the administrators of the site can access them.
+
+The archives of the logs, when stored, contain the same data, so they should be
+deleted with the same delay.
+
 
 PSR-3 and logging
 -----------------
