@@ -20,6 +20,19 @@ $escapeAttr = $plugins->get('escapeHtmlAttr');
 
 $strLength = 240;
 
+// The auto refresh is enabled by default for a single running job.
+$runningJobId = null;
+$jobId = $this->params()->fromQuery('job_id');
+if (is_numeric($jobId)) {
+    try {
+        $job = $this->api()->read('jobs', (int) $jobId)->getContent();
+        if (in_array($job->status(), [\Omeka\Entity\Job::STATUS_STARTING, \Omeka\Entity\Job::STATUS_IN_PROGRESS, \Omeka\Entity\Job::STATUS_STOPPING])) {
+            $runningJobId = $job->id();
+        }
+    } catch (\Exception $e) {
+    }
+}
+
 $this->htmlElement('body')->appendAttribute('class', 'logs browse');
 
 $this->headLink()
@@ -44,7 +57,7 @@ $userIsAllowedBatchDelete = $this->userIsAllowed(\Log\Api\Adapter\LogAdapter::cl
     <button type="button" class="button search quick-search"><?= $escape($translate('Quick filter')) ?></button>
     <?= $this->browse()->renderSortSelector('logs') ?>
     <?php if ((int) $this->params()->fromQuery('page', 1) <= 1): ?>
-    <button type="button" id="log-auto-refresh" class="button" aria-pressed="false" data-label-on="<?= $escapeAttr($translate('Auto refresh: on')) ?>" data-label-off="<?= $escapeAttr($translate('Auto refresh: off')) ?>" title="<?= $escapeAttr($translate('Automatically refresh the list, useful while a job is running (first page only).')) ?>"><?= $escape($translate('Auto refresh: off')) ?></button>
+    <button type="button" id="log-auto-refresh" class="button" aria-pressed="false"<?= $runningJobId ? ' data-running-job="' . $runningJobId . '"' : '' ?> data-label-on="<?= $escapeAttr($translate('Auto refresh: on')) ?>" data-label-off="<?= $escapeAttr($translate('Auto refresh: off')) ?>" title="<?= $escapeAttr($translate('Automatically refresh the list, useful while a job is running (first page only).')) ?>"><?= $escape($translate('Auto refresh: off')) ?></button>
     <?php endif; ?>
 </div>
 

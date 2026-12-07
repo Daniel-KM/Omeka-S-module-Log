@@ -153,26 +153,41 @@
          *
          * Only the table body is replaced, so batch controls, delegated row
          * actions (popover, copy) and the sidebar are preserved. The button is
-         * rendered only on the first page. The preference is kept per browser.
+         * rendered only on the first page. The preference is kept per browser,
+         * except for a running job, where it is enabled by default until the
+         * job ends.
          */
         const autoRefreshBtn = document.getElementById('log-auto-refresh');
         if (autoRefreshBtn) {
             const storageKey = 'logAutoRefresh';
             const interval = 5000;
             let timer = null;
+            let runningJob = autoRefreshBtn.dataset.runningJob || null;
+            const jobKey = runningJob ? storageKey + '-job-' + runningJob : null;
 
-            const isEnabled = () => localStorage.getItem(storageKey) === '1';
+            const isEnabled = function () {
+                if (runningJob) {
+                    return sessionStorage.getItem(jobKey) !== '0';
+                }
+                return localStorage.getItem(storageKey) === '1';
+            };
 
             const refreshList = function () {
                 if (document.hidden) return;
                 fetch(window.location.href, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
                     .then(response => response.text())
                     .then(html => {
-                        const fresh = new DOMParser().parseFromString(html, 'text/html')
-                            .querySelector('#batch-form table tbody');
+                        const doc = new DOMParser().parseFromString(html, 'text/html');
+                        const fresh = doc.querySelector('#batch-form table tbody');
                         const current = document.querySelector('#batch-form table tbody');
                         if (fresh && current) {
                             current.innerHTML = fresh.innerHTML;
+                        }
+                        // Stop once the job is ended, after the last logs.
+                        const freshBtn = doc.getElementById('log-auto-refresh');
+                        if (runningJob && freshBtn && !freshBtn.dataset.runningJob) {
+                            runningJob = null;
+                            render();
                         }
                     })
                     .catch(() => {});
@@ -192,7 +207,11 @@
             };
 
             autoRefreshBtn.addEventListener('click', function () {
-                localStorage.setItem(storageKey, isEnabled() ? '0' : '1');
+                if (runningJob) {
+                    sessionStorage.setItem(jobKey, isEnabled() ? '0' : '1');
+                } else {
+                    localStorage.setItem(storageKey, isEnabled() ? '0' : '1');
+                }
                 render();
             });
 
