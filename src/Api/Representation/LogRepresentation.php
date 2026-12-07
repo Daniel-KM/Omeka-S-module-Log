@@ -25,6 +25,46 @@ class LogRepresentation extends AbstractEntityRepresentation
     /**
      * Map of resource names/context keys to admin controller names.
      */
+    /**
+     * Admin paths of the context keys for the entities of other modules.
+     *
+     * The key is the context key without underscore and in singular. The path
+     * is the page "show", else "edit", else the list filtered by id.
+     */
+    const CONTEXT_PATHS = [
+        'accessrequestid' => 'access-request/__ID__',
+        'airecordid' => 'ai-record/__ID__',
+        'commentid' => 'comment?id=__ID__',
+        'customvocabid' => 'custom-vocab/__ID__/edit',
+        'digitalobjectid' => 'digital-object/__ID__',
+        'doid' => 'digital-object/__ID__',
+        'exportid' => 'bulk-export/export/__ID__',
+        'exporterid' => 'bulk-export/exporter/__ID__/edit',
+        'importid' => 'bulk/import/__ID__',
+        'importerid' => 'bulk/importer/__ID__/edit',
+        'mappingid' => 'mapper/__ID__',
+        'messageid' => 'contact-message?id=__ID__',
+        'searchconfigid' => 'search-manager/config/__ID__/edit',
+        'searchengineid' => 'search-manager/engine/__ID__/edit',
+        'searchsuggesterid' => 'search-manager/suggester/__ID__/edit',
+        'shaperid' => 'bulk-export/shaper/__ID__',
+        'solrcoreid' => 'search-manager/solr/core/__ID__',
+        'suggesterid' => 'search-manager/suggester/__ID__/edit',
+        'vocabularyid' => 'vocabulary/__ID__/properties',
+    ];
+
+    /**
+     * Api resources of the context keys whose admin url requires the entity.
+     */
+    const CONTEXT_API_RESOURCES = [
+        'linkedresourceid' => 'resources',
+        'propertyid' => 'properties',
+        'resourcesid' => 'resources',
+        'siteid' => 'sites',
+        'sitepageid' => 'site_pages',
+        'solrmapid' => 'solr_maps',
+    ];
+
     const RESOURCES_TO_CONTROLLERS = [
         'asset' => 'asset',
         'assets' => 'asset',
@@ -42,6 +82,8 @@ class LogRepresentation extends AbstractEntityRepresentation
         'users' => 'user',
         'annotation' => 'annotation',
         'annotations' => 'annotation',
+        'contribution' => 'contribution',
+        'contributions' => 'contribution',
         'table' => 'table',
         'tables' => 'table',
         // For context.
@@ -65,6 +107,10 @@ class LogRepresentation extends AbstractEntityRepresentation
         'templateids' => 'resource-template',
         'annotationid' => 'annotation',
         'annotationids' => 'annotation',
+        'assetid' => 'asset',
+        'assetids' => 'asset',
+        'contributionid' => 'contribution',
+        'contributionids' => 'contribution',
         'tableid' => 'table',
         'tableids' => 'table',
         'tableslug' => 'table',
@@ -213,6 +259,38 @@ class LogRepresentation extends AbstractEntityRepresentation
                     continue;
                 }
 
+                $singleKey = substr($cleanKey, -3) === 'ids' ? substr($cleanKey, 0, -1) : $cleanKey;
+                if (isset(self::CONTEXT_PATHS[$singleKey])) {
+                    $values = array_values(array_filter(explode(' ', preg_replace('~[^0-9]~', ' ', $value))));
+                    if ($values) {
+                        $link = $hyperlink('__ID__', $baseUrl . '/' . self::CONTEXT_PATHS[$singleKey]);
+                        $context[$key] = implode(', ', array_map(fn ($val) => strtr($link, ['__ID__' => $val]), $values));
+                        $shouldEscapes[$key] = false;
+                    }
+                    continue;
+                }
+                if (isset(self::CONTEXT_API_RESOURCES[$singleKey])) {
+                    $values = array_values(array_filter(explode(' ', preg_replace('~[^0-9]~', ' ', $value))));
+                    $links = [];
+                    // The urls require the entities, so they are limited.
+                    foreach (array_slice($values, 0, 100) as $val) {
+                        try {
+                            $representation = $api->read(self::CONTEXT_API_RESOURCES[$singleKey], $val)->getContent();
+                            // The properties are displayed with their vocabulary.
+                            $links[] = $hyperlink($val, $singleKey === 'propertyid'
+                                ? $representation->vocabulary()->adminUrl('properties')
+                                : $representation->adminUrl());
+                        } catch (\Throwable $e) {
+                            $links[] = $escape($val);
+                        }
+                    }
+                    if ($links) {
+                        $context[$key] = implode(', ', $links) . (count($values) > 100 ? ', …' : '');
+                        $shouldEscapes[$key] = false;
+                    }
+                    continue;
+                }
+
                 switch ($cleanKey) {
                     // Single id.
                     case 'itemid':
@@ -250,11 +328,16 @@ class LogRepresentation extends AbstractEntityRepresentation
                         }
                         break;
 
+                    // The assets and the contributions have no admin page by id,
+                    // so the link is the list filtered by id.
                     case 'assetid':
                     case 'assetids':
+                    case 'contributionid':
+                    case 'contributionids':
                         $values = array_values(array_filter(explode(' ', preg_replace('~[^0-9]~', ' ', $value))));
                         if ($values) {
-                            $link = $hyperlink('__ID__', "$baseUrl/asset?id=__ID__");
+                            $controller = $resourcesToControllers[$cleanKey];
+                            $link = $hyperlink('__ID__', "$baseUrl/$controller?id=__ID__");
                             $context[$key] = '';
                             foreach ($values as $val) {
                                 $context[$key] .= ', ' . strtr($link, ['__ID__' => $val]);
@@ -281,8 +364,8 @@ class LogRepresentation extends AbstractEntityRepresentation
                             $resourceType = preg_replace('~[^a-z]~', '', strtolower($resourceType));
                             if (isset($resourcesToControllers[$resourceType])) {
                                 $controller = $resourcesToControllers[$resourceType];
-                                $link = $controller === 'asset'
-                                    ? $hyperlink('__ID__', "$baseUrl/asset?id=__ID__}}")
+                                $link = in_array($controller, ['asset', 'contribution'], true)
+                                    ? $hyperlink('__ID__', "$baseUrl/$controller?id=__ID__")
                                     : $hyperlink('__ID__', "$baseUrl/$controller/__ID__");
                                 $context[$key] = '';
                                 foreach ($values as $val) {
