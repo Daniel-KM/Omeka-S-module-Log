@@ -128,6 +128,15 @@ if (version_compare($oldVersion, '3.4.35', '<')) {
     );
 }
 
+if (version_compare($oldVersion, '3.4.46', '<')) {
+    $settings->set('log_ip', 'truncated');
+    $settings->set('log_ip_days', 90);
+    $message = new PsrMessage(
+        'For privacy (GDPR), the ip address of the visitors is now truncated in new logs and removed from logs older than 90 days. It can be modified in the config form of the module.' // @translate
+    );
+    $messenger->addWarning($message);
+}
+
 /**
  * In all cases, check the directory to store logs.
  */
