@@ -2,6 +2,8 @@
 
 namespace LogTest\Log\Processor;
 
+use Laminas\Http\PhpEnvironment\Request;
+use Log\Log\Processor\HttpRequest;
 use Log\Log\Processor\JobId;
 use Log\Log\Processor\UserId;
 use Omeka\Entity\Job;
@@ -70,5 +72,29 @@ class ProcessorTest extends TestCase
 
         $this->assertEquals('bar', $result['extra']['foo']);
         $this->assertEquals(7, $result['extra']['jobId']);
+    }
+
+    public function testHttpRequestIpIsTruncated(): void
+    {
+        $this->assertSame('192.168.12.0', HttpRequest::ip('192.168.12.34', HttpRequest::IP_TRUNCATED));
+        $this->assertSame('2001:db8:85a3::', HttpRequest::ip('2001:db8:85a3:8d3:1319:8a2e:370:7348', HttpRequest::IP_TRUNCATED));
+        $this->assertNull(HttpRequest::ip('invalid', HttpRequest::IP_TRUNCATED));
+    }
+
+    public function testHttpRequestIpModes(): void
+    {
+        $this->assertSame('192.168.12.34', HttpRequest::ip('192.168.12.34', HttpRequest::IP_FULL));
+        $this->assertNull(HttpRequest::ip('192.168.12.34', HttpRequest::IP_NONE));
+        $this->assertNull(HttpRequest::ip('', HttpRequest::IP_FULL));
+    }
+
+    public function testHttpRequestProcessorUsesIpMode(): void
+    {
+        $request = new Request();
+        $request->setServer(new \Laminas\Stdlib\Parameters(['REMOTE_ADDR' => '10.1.2.3']));
+        $event = (new HttpRequest($request))->process(['message' => 'test']);
+        $this->assertSame('10.1.2.0', $event['extra']['httpRequest']['ip']);
+        $event = (new HttpRequest($request, HttpRequest::IP_NONE))->process(['message' => 'test']);
+        $this->assertArrayNotHasKey('ip', $event['extra']['httpRequest'] ?? []);
     }
 }
