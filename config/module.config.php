@@ -336,6 +336,7 @@ return [
     'log' => [
         'config' => [
             'log_ip' => 'truncated',
+            'log_ip_days' => 90,
 
             'log_cron_days' => 180,
 
@@ -354,6 +355,7 @@ return [
 
             // Hidden settings.
             'log_cron_last' => null,
+            'log_ip_last' => null,
         ],
     ],
     // Rules of the module JobQueue, used only when it is installed: the periodic archive is not queued twice.

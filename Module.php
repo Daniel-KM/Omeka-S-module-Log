@@ -366,6 +366,8 @@ class Module extends AbstractModule
         $services = $this->getServiceLocator();
         $settings = $services->get('Omeka\Settings');
 
+        $this->removeOldIps();
+
         // Check if the job is set.
         $cronDays = (int) $settings->get('log_cron_days');
         if (!$cronDays) {
@@ -396,5 +398,31 @@ class Module extends AbstractModule
 
             'delete' => (bool) $settings->get('log_archive_delete', true),
         ]);
+    }
+
+    /**
+     * Remove the ip address from old logs, once a day.
+     */
+    protected function removeOldIps(): void
+    {
+        $services = $this->getServiceLocator();
+        $settings = $services->get('Omeka\Settings');
+
+        $days = (int) $settings->get('log_ip_days', 90);
+        $time = time();
+        if (!$days || (int) $settings->get('log_ip_last') + 86400 > $time) {
+            return;
+        }
+        $settings->set('log_ip_last', $time);
+
+        // Avoid a job each day when there is nothing to remove.
+        $exists = $services->get('Omeka\Connection')->executeQuery(
+            'SELECT 1 FROM `log` WHERE `created` < ? AND `context` LIKE \'%"ip":%\' LIMIT 1',
+            [date('Y-m-d H:i:s', $time - $days * 86400)]
+        )->fetchOne();
+        if ($exists) {
+            $services->get(\Omeka\Job\Dispatcher::class)
+                ->dispatch(\Log\Job\RemoveIpJob::class, ['days' => $days]);
+        }
     }
 }

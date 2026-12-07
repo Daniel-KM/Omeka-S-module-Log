@@ -39,6 +39,19 @@ class ConfigForm extends Form
                     'value' => 'truncated',
                 ],
             ])
+            ->add([
+                'name' => 'log_ip_days',
+                'type' => CommonElement\OptionalNumber::class,
+                'options' => [
+                    'label' => 'Remove the IP address from logs older than x days (0 to keep it)', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'log_ip_days',
+                    'value' => 90,
+                    'min' => 0,
+                    'step' => 1,
+                ],
+            ])
 
             ->add([
                 'name' => 'log_cron_days',
