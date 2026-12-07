@@ -4,8 +4,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 00:00+0000\n"
-"PO-Revision-Date: 2026-10-05 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
+"PO-Revision-Date: 2026-12-07 00:00+0000\n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: French <kde-i18n-doc@kde.org>\n"
 "Language: fr\n"
@@ -15,12 +15,12 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 "X-Generator: Poedit 3.6\n"
 
-#: data/scripts/upgrade.php:39 Module.php:117
+#: data/scripts/upgrade.php:37 Module.php:146
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr "Le module %1$s doit être mis à niveau à la version %2$s ou supérieure."
 
-#: Module.php:140
+#: Module.php:169
 msgid ""
 "Logging is not active by default in Omeka. This module overrides option "
 "[logger][log]."
@@ -28,7 +28,7 @@ msgstr ""
 "La journalisation n’est pas active par défaut dans Omeka. Ce module la "
 "définit en outrepassant l’option [logger][log]."
 
-#: Module.php:141
+#: Module.php:170
 msgid ""
 "You may need to update the file config/local.config.php, in particular to "
 "set the default level of severity."
@@ -36,7 +36,7 @@ msgstr ""
 "Il peut être nécessaire de mettre à jour le fichier config/local.config.php, "
 "en particulier pour définir le niveau de gravité par défaut."
 
-#: Module.php:143
+#: Module.php:172
 msgid "See examples of config in the {link}readme{link_end}."
 msgstr "Cf. les exemples de configuration dans le {link}lisez-moi{link_end}."
 
@@ -46,27 +46,27 @@ msgstr "Paramètres"
 
 #: src/ColumnType/Job.php:83 view/common/job-state.phtml:39
 #: view/log/admin/log/show-details.phtml:33
-#: view/omeka/admin/job/browse.phtml:30 view/omeka/admin/job/show.phtml:56
+#: view/omeka/admin/job/browse.phtml:31 view/omeka/admin/job/show.phtml:56
 msgid "Warning: The system state may not be reliable on some servers."
 msgstr "Attention : l’état système peut être incorrect sur certains serveurs."
 
-#: src/Job/ArchiveLogsJob.php:355 src/Job/ArchiveLogsJob.php:372
+#: src/Job/ArchiveLogsJob.php:340 src/Job/ArchiveLogsJob.php:357
 msgid "Id"
 msgstr "Id"
 
-#: src/Job/ArchiveLogsJob.php:358 src/Job/ArchiveLogsJob.php:375
+#: src/Job/ArchiveLogsJob.php:343 src/Job/ArchiveLogsJob.php:360
 #: src/View/Helper/LogSearchFilters.php:95
 #: view/log/admin/log/show-details.phtml:90
 msgid "Job"
 msgstr "Tâche"
 
-#: src/Job/ArchiveLogsJob.php:359 src/Job/ArchiveLogsJob.php:376
+#: src/Job/ArchiveLogsJob.php:344 src/Job/ArchiveLogsJob.php:361
 #: src/View/Helper/LogSearchFilters.php:61
 #: view/log/admin/log/show-details.phtml:46
 msgid "Reference"
 msgstr "Référence"
 
-#: src/Job/ArchiveLogsJob.php:360 src/Job/ArchiveLogsJob.php:377
+#: src/Job/ArchiveLogsJob.php:345 src/Job/ArchiveLogsJob.php:362
 #: src/View/Helper/LogSearchFilters.php:67
 #: src/View/Helper/LogSearchFilters.php:72
 #: src/View/Helper/LogSearchFilters.php:78
@@ -74,12 +74,12 @@ msgstr "Référence"
 msgid "Severity"
 msgstr "Gravité"
 
-#: src/Job/ArchiveLogsJob.php:361 src/Job/ArchiveLogsJob.php:378
-#: view/log/admin/log/browse.phtml:81 view/log/admin/log/show-details.phtml:116
+#: src/Job/ArchiveLogsJob.php:346 src/Job/ArchiveLogsJob.php:363
+#: view/log/admin/log/browse.phtml:95 view/log/admin/log/show-details.phtml:116
 msgid "Message"
 msgstr "Message"
 
-#: src/Job/ArchiveLogsJob.php:379
+#: src/Job/ArchiveLogsJob.php:364
 msgid "Context"
 msgstr "Contexte"
 
@@ -103,23 +103,23 @@ msgstr "Détails du journal"
 msgid "No system state"
 msgstr "Pas d’état système"
 
-#: view/log/admin/log/browse.phtml:37
+#: view/log/admin/log/browse.phtml:51
 msgid "Logs"
 msgstr "Journaux"
 
-#: view/log/admin/log/browse.phtml:43
+#: view/log/admin/log/browse.phtml:57
 msgid "Quick filter"
 msgstr "Filtre rapide"
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid "Auto refresh: on"
-msgstr "Rafraîchir : oui"
+msgstr "Auto-rafraîchir : oui"
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid "Auto refresh: off"
 msgstr "Auto-rafraîchir : non"
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid ""
 "Automatically refresh the list, useful while a job is running (first page "
 "only)."
@@ -127,38 +127,38 @@ msgstr ""
 "Rafraîchir la liste automatiquement, notamment quand une tâche est en cours "
 "(seulement sur la première page)"
 
-#: view/log/admin/log/browse.phtml:110
+#: view/log/admin/log/browse.phtml:124
 msgid "Full log"
 msgstr "Message complet"
 
-#: view/log/admin/log/browse.phtml:114
+#: view/log/admin/log/browse.phtml:128
 msgid "Copy"
 msgstr "Copier"
 
-#: view/log/admin/log/browse.phtml:164 view/log/admin/log/browse.phtml:183
+#: view/log/admin/log/browse.phtml:178 view/log/admin/log/browse.phtml:197
 msgid "Delete logs"
 msgstr "Supprimer les journaux"
 
-#: view/log/admin/log/browse.phtml:165
+#: view/log/admin/log/browse.phtml:179
 msgid "Are you sure you would like to delete the selected logs?"
 msgstr "Êtes-vous sûr de vouloir supprimer les journaux sélectionnés ?"
 
-#: view/log/admin/log/browse.phtml:167 view/log/admin/log/browse.phtml:186
+#: view/log/admin/log/browse.phtml:181 view/log/admin/log/browse.phtml:200
 #, php-format
 msgid "%s: this action will permanently delete %s logs and cannot be undone."
 msgstr ""
 "%s : cette action supprimera les %s journaux de manière définitive et ne "
 "pourra pas être annulée."
 
-#: view/log/admin/log/browse.phtml:184
+#: view/log/admin/log/browse.phtml:198
 msgid "Are you sure you would like to delete all logs of this result?"
 msgstr "Êtes-vous sûr de vouloir supprimer tous les journaux du résultat ?"
 
-#: view/log/admin/log/browse.phtml:201
+#: view/log/admin/log/browse.phtml:215
 msgid "Omeka could not find any logs, or they are saved in another place."
 msgstr "Omeka ne trouve pas de journal, ou ils sont enregistrés ailleurs."
 
-#: view/log/admin/log/browse.phtml:208
+#: view/log/admin/log/browse.phtml:222
 msgid "Filter logs"
 msgstr "Filtrer les journaux"
 
@@ -194,15 +194,41 @@ msgstr "Terminé à %s"
 msgid "Extra data"
 msgstr "Autres données"
 
-#: view/omeka/admin/job/browse.phtml:82
+#: view/omeka/admin/job/browse.phtml:40
+#, php-format
+msgid "Errors: %d"
+msgstr "Erreurs : %d"
+
+#: view/omeka/admin/job/browse.phtml:41
+#, php-format
+msgid "Warnings: %d"
+msgstr "Avertissements : %d"
+
+#: view/omeka/admin/job/browse.phtml:53
+msgid "Failed"
+msgstr "Échec"
+
+#: view/omeka/admin/job/browse.phtml:54
+msgid "With errors"
+msgstr "Avec erreurs"
+
+#: view/omeka/admin/job/browse.phtml:55
+msgid "With warnings"
+msgstr "Avec avertissements"
+
+#: view/omeka/admin/job/browse.phtml:66
+msgid "Filter jobs"
+msgstr "Filtrer les tâches"
+
+#: view/omeka/admin/job/browse.phtml:98
 msgid "Id (Params)"
 msgstr "Id (Paramètres)"
 
-#: view/omeka/admin/job/browse.phtml:83 view/omeka/admin/job/show.phtml:81
+#: view/omeka/admin/job/browse.phtml:99 view/omeka/admin/job/show.phtml:81
 msgid "System state"
 msgstr "État système"
 
-#: view/omeka/admin/job/browse.phtml:87
+#: view/omeka/admin/job/browse.phtml:104
 msgid "Status (Log)"
 msgstr "Statut (Journal)"
 
@@ -223,11 +249,11 @@ msgstr "Journal (base de données)"
 msgid "View log (%d results)"
 msgstr "Voir les journaux (%d resultats)"
 
-#: data/scripts/upgrade.php:43
+#: data/scripts/upgrade.php:41
 msgid "Missing requirement. Unable to upgrade."
 msgstr "Pré-requis absent. Impossible de mettre à jour."
 
-#: data/scripts/upgrade.php:76
+#: data/scripts/upgrade.php:74
 msgid ""
 "Support of the third party service Sentry was moved to a separate module, "
 "{link}Log Sentry{link_end}."
@@ -235,7 +261,7 @@ msgstr ""
 "La prise en charge du service tiers Sentry a été déplacée dans un module "
 "séparé, {link}Log Sentry{link_end}."
 
-#: data/scripts/upgrade.php:109
+#: data/scripts/upgrade.php:107
 msgid ""
 "Logs can be archived and purged regularly. Go to {link}config form{link_end} "
 "for params."
@@ -243,7 +269,7 @@ msgstr ""
 "Les journaux peuvent être archivés et purgés régulièrement. Voir {link}"
 "config form{link_end} pour les paramètres."
 
-#: data/scripts/upgrade.php:115
+#: data/scripts/upgrade.php:113
 msgid ""
 "Logs can be archived and purged regularly. See the config form of the module "
 "for params."
@@ -251,13 +277,24 @@ msgstr ""
 "Les journaux peuvent être archivés et purgés régulièrement. Voir le "
 "formulaire de configuration du module pour les paramètres."
 
-#: data/scripts/upgrade.php:121
+#: data/scripts/upgrade.php:119
 msgid "A regular deletion of old logs is recommended to keep omeka fluid."
 msgstr ""
 "Il est recommandé de supprimer régulièrement les anciens journaux afin de "
-"préserver la fluidité d'omeka."
+"préserver la fluidité d’omeka."
 
-#: data/scripts/upgrade.php:142 Module.php:127
+#: data/scripts/upgrade.php:135
+msgid ""
+"For privacy (GDPR), the ip address of the visitors is now truncated in new "
+"logs and removed from logs older than 90 days. It can be modified in the "
+"config form of the module."
+msgstr ""
+"Pour la protection des données (RGPD), l’adresse IP des visiteurs est "
+"désormais tronquée dans les nouveaux journaux et retirée des journaux de "
+"plus de 90 jours. Cela peut être modifié dans le formulaire de configuration "
+"du module."
+
+#: data/scripts/upgrade.php:149 Module.php:156
 msgid ""
 "The directory \"{directory}\" is not writeable, so old logs cannot be "
 "archived."
@@ -265,27 +302,31 @@ msgstr ""
 "Le répertoire « {directory} » n’est pas accessible en écriture, les anciens "
 "journaux ne peuvent donc pas être archivés."
 
-#: data/scripts/upgrade.php:219
+#: data/scripts/upgrade.php:226
 msgid ""
 "The job #{job_id} is still starting. It may need to be relaunched manually."
 msgstr ""
 "La tâche #{job_id} est encore en démarrage. Il peut être nécessaire de la "
 "relancer manuellement."
 
-#: data/scripts/upgrade.php:232
+#: data/scripts/upgrade.php:239
 msgid ""
 "A background job has been started to fix database indexes. Missing indexes: "
 "{list}."
 msgstr ""
-"Une tâche d'arrière-plan a été lancée pour ajouter des index à la base de "
+"Une tâche d’arrière-plan a été lancée pour ajouter des index à la base de "
 "données. Index manquants : {list}."
 
-#: Module.php:280
+#: Module.php:355
 msgid ""
 "Last cron occurred on {date_time}. Next cron will occur after {date_time_2}."
 msgstr ""
 "Le dernier cron a eu lieu le {date_time}. Le prochain cron aura lieu après "
 "{date_time_2}."
+
+#: tests/LogTest/Job/DispatcherTest.php:82
+msgid "Message of the job."
+msgstr "Message de la tâche."
 
 #: src/View/Helper/LogSearchFilters.php:33
 #: src/Api/Representation/LogRepresentation.php:15
@@ -340,17 +381,17 @@ msgstr ""
 
 #: src/Job/ArchiveLogsJob.php:69
 msgid "The argument \"seconds\" is not set."
-msgstr "L'argument \"seconds\" n'est pas défini."
+msgstr "L’argument \"seconds\" n’est pas défini."
 
-#: src/Job/ArchiveLogsJob.php:77
+#: src/Job/ArchiveLogsJob.php:75
 msgid "The argument \"reference\" should be an array."
-msgstr "L'argument \"référence\" doit être un tableau."
+msgstr "L’argument \"référence\" doit être un tableau."
 
-#: src/Job/ArchiveLogsJob.php:85
+#: src/Job/ArchiveLogsJob.php:81
 msgid "The argument \"format\" should be \"tsv\", \"tsv_context\" or \"sql\"."
-msgstr "L'argument \"format\" doit être \"tsv\", \"tsv_context\" ou \"sql\"."
+msgstr "L’argument \"format\" doit être \"tsv\", \"tsv_context\" ou \"sql\"."
 
-#: src/Job/ArchiveLogsJob.php:205
+#: src/Job/ArchiveLogsJob.php:200
 msgid ""
 "Archive then delete specified logs older than {date_time} with params: "
 "severity = {severity}; reference = {references}."
@@ -358,7 +399,7 @@ msgstr ""
 "Archiver puis supprimer les journaux spécifiés antérieurs à {date_time} avec "
 "les paramètres : severity = {severity} ; reference = {references}."
 
-#: src/Job/ArchiveLogsJob.php:210
+#: src/Job/ArchiveLogsJob.php:205
 msgid ""
 "Archive then delete specified logs for all dates with params: severity = "
 "{severity}; reference = {references}."
@@ -366,7 +407,7 @@ msgstr ""
 "Archiver puis supprimer les journaux spécifiés pour toutes les dates avec "
 "les paramètres : severity = {severity} ; reference = {references}."
 
-#: src/Job/ArchiveLogsJob.php:217
+#: src/Job/ArchiveLogsJob.php:212
 msgid ""
 "Delete specified logs older than {date_time} with params: severity = "
 "{severity}; reference = {references}."
@@ -374,7 +415,7 @@ msgstr ""
 "Supprime les journaux spécifiés datant de plus de {date_time} avec les "
 "paramètres suivants : severity = {severity} ; reference = {references}."
 
-#: src/Job/ArchiveLogsJob.php:222
+#: src/Job/ArchiveLogsJob.php:217
 msgid ""
 "Delete specified logs for all dates with params: severity = {severity}; "
 "reference = {references}."
@@ -382,34 +423,38 @@ msgstr ""
 "Supprimer les journaux spécifiés pour toutes les dates avec les paramètres : "
 "severity = {severity} ; reference = {references}."
 
-#: src/Job/ArchiveLogsJob.php:238
+#: src/Job/ArchiveLogsJob.php:233
 msgid "No logs found matching criteria."
-msgstr "Aucun journal n'a été trouvé correspondant aux critères."
+msgstr "Aucun journal n’a été trouvé correspondant aux critères."
 
-#: src/Job/ArchiveLogsJob.php:244
+#: src/Job/ArchiveLogsJob.php:239
 msgid "Found {count} logs to process."
 msgstr "Trouvé {count} journaux à traiter."
 
-#: src/Job/ArchiveLogsJob.php:272
+#: src/Job/ArchiveLogsJob.php:262
 msgid "The backup is available at {link} (size: {size} bytes)."
 msgstr "La sauvegarde est disponible à {link} (taille : {size} octets)."
 
-#: src/Job/ArchiveLogsJob.php:284
+#: src/Job/ArchiveLogsJob.php:274
 msgid "Deleted {count} logs from database."
 msgstr "Suppression de {count} journaux de la base de données."
 
-#: src/Job/ArchiveLogsJob.php:337
+#: src/Job/ArchiveLogsJob.php:323
 msgid "Cannot open file {file} for writing. Process is stopped."
 msgstr ""
-"Impossible d'ouvrir le fichier {file} en écriture. Le processus est arrêté."
+"Impossible d’ouvrir le fichier {file} en écriture. Le processus est arrêté."
 
-#: src/Job/ArchiveLogsJob.php:517
+#: src/Job/ArchiveLogsJob.php:502
 msgid "The directory \"{path}\" is not writeable."
 msgstr "Le dossier « {path} » n’est pas accessible en écriture."
 
-#: src/Job/ArchiveLogsJob.php:528
+#: src/Job/ArchiveLogsJob.php:512
 msgid "The directory \"{path}\" is not writeable: {error}."
 msgstr "Le dossier « {path} » n’est pas accessible en écriture : {error}."
+
+#: src/Job/RemoveIpJob.php:46
+msgid "The ip address was removed from {count} logs older than {date}."
+msgstr "L’adresse IP a été retirée de {count} journaux antérieurs au {date}."
 
 #: src/Form/ConfigForm.php:15 src/Form/QuickSearchForm.php:20
 msgid "Emergency"
@@ -432,40 +477,53 @@ msgid "Debug"
 msgstr "Débogage"
 
 #: src/Form/ConfigForm.php:30
+msgid "IP address of the visitors in logs"
+msgstr "Adresse IP des visiteurs dans les journaux"
+
+#: src/Form/ConfigForm.php:32
+msgid "Truncated (last part masked)"
+msgstr "Tronquée (dernière partie masquée)"
+
+#: src/Form/ConfigForm.php:46
+msgid "Remove the IP address from logs older than x days (0 to keep it)"
+msgstr ""
+"Retirer l’adresse IP des journaux de plus de x jours (0 pour la conserver)"
+
+#: src/Form/ConfigForm.php:60
 msgid "Archive or delete logs every x days (set 0 if you use the server cron)"
 msgstr ""
 "Archiver ou supprimer les journaux tous les x jours (mettre 0 si vous "
 "utilisez le cron du serveur)"
 
-#: src/Form/ConfigForm.php:46
+#: src/Form/ConfigForm.php:76
 msgid "Age of logs to archive and/or delete (days)"
 msgstr "Âge des journaux à archiver et/ou à supprimer (jours)"
 
-#: src/Form/ConfigForm.php:60
+#: src/Form/ConfigForm.php:90
 msgid "Minimum severity to keep"
 msgstr "Gravité minimale à conserver"
 
-#: src/Form/ConfigForm.php:67 src/Form/QuickSearchForm.php:42
+#: src/Form/ConfigForm.php:97 src/Form/QuickSearchForm.php:42
 msgid "Select minimum severity…"
 msgstr "Choisir la gravité minimale…"
 
-#: src/Form/ConfigForm.php:74
+#: src/Form/ConfigForm.php:104
 msgid "Delete logs with jobs (except errors)"
 msgstr "Supprimer les journaux des tâches (sauf les erreurs)"
 
-#: src/Form/ConfigForm.php:75
+#: src/Form/ConfigForm.php:105
 msgid ""
 "When unchecked, logs associated with a job are preserved during archiving "
 "and deletion, unless their severity is info or debug."
 msgstr ""
 "Si décoché, les journaux associés à une tâche sont conservés lors de "
-"l'archivage et de la suppression, sauf si leur gravité est info ou débogage."
+"l’archivage et de la suppression, sauf si leur gravité est info ou débogage."
 
-#: src/Form/ConfigForm.php:85
+#: src/Form/ConfigForm.php:115
 msgid "References to keep"
 msgstr "Références à conserver"
 
-#: src/Form/ConfigForm.php:86
+#: src/Form/ConfigForm.php:116
 msgid ""
 "Filter by reference patterns, one per line. Supports wildcards: \"easy-admin/"
 "check/*\" (starts with), \"*/process\" (ends with), \"my/reference\" "
@@ -476,39 +534,39 @@ msgstr ""
 "(se termine par), \"my/reference\" (exact). Laisser vide pour archiver "
 "toutes les références."
 
-#: src/Form/ConfigForm.php:100
+#: src/Form/ConfigForm.php:130
 msgid "Archive old logs"
 msgstr "Archiver les anciens journaux"
 
-#: src/Form/ConfigForm.php:110
+#: src/Form/ConfigForm.php:140
 msgid "Archive format"
 msgstr "Format des archives"
 
-#: src/Form/ConfigForm.php:112
+#: src/Form/ConfigForm.php:142
 msgid "tsv"
 msgstr "tsv"
 
-#: src/Form/ConfigForm.php:113
+#: src/Form/ConfigForm.php:143
 msgid "Tsv with context"
 msgstr "Tsv avec contexte"
 
-#: src/Form/ConfigForm.php:114
+#: src/Form/ConfigForm.php:144
 msgid "sql"
 msgstr "sql"
 
-#: src/Form/ConfigForm.php:126
+#: src/Form/ConfigForm.php:156
 msgid "Compress archives (gzip)"
 msgstr "Compression des archives (gzip)"
 
-#: src/Form/ConfigForm.php:136
+#: src/Form/ConfigForm.php:166
 msgid "Include log id"
-msgstr "Inclure l'identifiant du journal"
+msgstr "Inclure l’identifiant du journal"
 
-#: src/Form/ConfigForm.php:146
+#: src/Form/ConfigForm.php:176
 msgid "Translate messages (tsv)"
 msgstr "Traduire les messages (tsv)"
 
-#: src/Form/ConfigForm.php:159
+#: src/Form/ConfigForm.php:189
 msgid "Delete old logs"
 msgstr "Supprimer les anciens journaux"
 
@@ -635,6 +693,18 @@ msgstr "Zombie"
 #: config/module.config.php:334
 msgid "Message copied"
 msgstr "Message copié"
+
+#~ msgid "Group by job: on"
+#~ msgstr "Grouper par tâche : oui"
+
+#~ msgid "Group by job: off"
+#~ msgstr "Grouper par tâche : non"
+
+#~ msgid "{count} logs"
+#~ msgstr "{count} journaux"
+
+#~ msgid "Group the consecutive logs of a same job."
+#~ msgstr "Grouper les journaux consécutifs d’une même tâche."
 
 #~ msgid "Search logs"
 #~ msgstr "Rechercher les journaux"

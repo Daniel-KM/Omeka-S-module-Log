@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-10-05 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,24 +17,24 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 
-#: data/scripts/upgrade.php:39 Module.php:117
+#: data/scripts/upgrade.php:37 Module.php:146
 #, php-format
 msgid "The module %1$s should be upgraded to version %2$s or later."
 msgstr ""
 
-#: Module.php:140
+#: Module.php:169
 msgid ""
 "Logging is not active by default in Omeka. This module overrides option "
 "[logger][log]."
 msgstr ""
 
-#: Module.php:141
+#: Module.php:170
 msgid ""
 "You may need to update the file config/local.config.php, in particular to "
 "set the default level of severity."
 msgstr ""
 
-#: Module.php:143
+#: Module.php:172
 msgid "See examples of config in the {link}readme{link_end}."
 msgstr ""
 
@@ -44,27 +44,27 @@ msgstr ""
 
 #: src/ColumnType/Job.php:83 view/common/job-state.phtml:39
 #: view/log/admin/log/show-details.phtml:33
-#: view/omeka/admin/job/browse.phtml:30 view/omeka/admin/job/show.phtml:56
+#: view/omeka/admin/job/browse.phtml:31 view/omeka/admin/job/show.phtml:56
 msgid "Warning: The system state may not be reliable on some servers."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:355 src/Job/ArchiveLogsJob.php:372
+#: src/Job/ArchiveLogsJob.php:340 src/Job/ArchiveLogsJob.php:357
 msgid "Id"
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:358 src/Job/ArchiveLogsJob.php:375
+#: src/Job/ArchiveLogsJob.php:343 src/Job/ArchiveLogsJob.php:360
 #: src/View/Helper/LogSearchFilters.php:95
 #: view/log/admin/log/show-details.phtml:90
 msgid "Job"
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:359 src/Job/ArchiveLogsJob.php:376
+#: src/Job/ArchiveLogsJob.php:344 src/Job/ArchiveLogsJob.php:361
 #: src/View/Helper/LogSearchFilters.php:61
 #: view/log/admin/log/show-details.phtml:46
 msgid "Reference"
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:360 src/Job/ArchiveLogsJob.php:377
+#: src/Job/ArchiveLogsJob.php:345 src/Job/ArchiveLogsJob.php:362
 #: src/View/Helper/LogSearchFilters.php:67
 #: src/View/Helper/LogSearchFilters.php:72
 #: src/View/Helper/LogSearchFilters.php:78
@@ -72,12 +72,12 @@ msgstr ""
 msgid "Severity"
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:361 src/Job/ArchiveLogsJob.php:378
-#: view/log/admin/log/browse.phtml:81 view/log/admin/log/show-details.phtml:116
+#: src/Job/ArchiveLogsJob.php:346 src/Job/ArchiveLogsJob.php:363
+#: view/log/admin/log/browse.phtml:95 view/log/admin/log/show-details.phtml:116
 msgid "Message"
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:379
+#: src/Job/ArchiveLogsJob.php:364
 msgid "Context"
 msgstr ""
 
@@ -101,58 +101,58 @@ msgstr ""
 msgid "No system state"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:37
+#: view/log/admin/log/browse.phtml:51
 msgid "Logs"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:43
+#: view/log/admin/log/browse.phtml:57
 msgid "Quick filter"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid "Auto refresh: on"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid "Auto refresh: off"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:46
+#: view/log/admin/log/browse.phtml:60
 msgid ""
 "Automatically refresh the list, useful while a job is running (first page "
 "only)."
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:110
+#: view/log/admin/log/browse.phtml:124
 msgid "Full log"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:114
+#: view/log/admin/log/browse.phtml:128
 msgid "Copy"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:164 view/log/admin/log/browse.phtml:183
+#: view/log/admin/log/browse.phtml:178 view/log/admin/log/browse.phtml:197
 msgid "Delete logs"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:165
+#: view/log/admin/log/browse.phtml:179
 msgid "Are you sure you would like to delete the selected logs?"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:167 view/log/admin/log/browse.phtml:186
+#: view/log/admin/log/browse.phtml:181 view/log/admin/log/browse.phtml:200
 #, php-format
 msgid "%s: this action will permanently delete %s logs and cannot be undone."
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:184
+#: view/log/admin/log/browse.phtml:198
 msgid "Are you sure you would like to delete all logs of this result?"
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:201
+#: view/log/admin/log/browse.phtml:215
 msgid "Omeka could not find any logs, or they are saved in another place."
 msgstr ""
 
-#: view/log/admin/log/browse.phtml:208
+#: view/log/admin/log/browse.phtml:222
 msgid "Filter logs"
 msgstr ""
 
@@ -188,15 +188,41 @@ msgstr ""
 msgid "Extra data"
 msgstr ""
 
-#: view/omeka/admin/job/browse.phtml:82
+#: view/omeka/admin/job/browse.phtml:40
+#, php-format
+msgid "Errors: %d"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:41
+#, php-format
+msgid "Warnings: %d"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:53
+msgid "Failed"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:54
+msgid "With errors"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:55
+msgid "With warnings"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:66
+msgid "Filter jobs"
+msgstr ""
+
+#: view/omeka/admin/job/browse.phtml:98
 msgid "Id (Params)"
 msgstr ""
 
-#: view/omeka/admin/job/browse.phtml:83 view/omeka/admin/job/show.phtml:81
+#: view/omeka/admin/job/browse.phtml:99 view/omeka/admin/job/show.phtml:81
 msgid "System state"
 msgstr ""
 
-#: view/omeka/admin/job/browse.phtml:87
+#: view/omeka/admin/job/browse.phtml:104
 msgid "Status (Log)"
 msgstr ""
 
@@ -217,52 +243,63 @@ msgstr ""
 msgid "View log (%d results)"
 msgstr ""
 
-#: data/scripts/upgrade.php:43
+#: data/scripts/upgrade.php:41
 msgid "Missing requirement. Unable to upgrade."
 msgstr ""
 
-#: data/scripts/upgrade.php:76
+#: data/scripts/upgrade.php:74
 msgid ""
 "Support of the third party service Sentry was moved to a separate module, "
 "{link}Log Sentry{link_end}."
 msgstr ""
 
-#: data/scripts/upgrade.php:109
+#: data/scripts/upgrade.php:107
 msgid ""
 "Logs can be archived and purged regularly. Go to {link}config form{link_end} "
 "for params."
 msgstr ""
 
-#: data/scripts/upgrade.php:115
+#: data/scripts/upgrade.php:113
 msgid ""
 "Logs can be archived and purged regularly. See the config form of the module "
 "for params."
 msgstr ""
 
-#: data/scripts/upgrade.php:121
+#: data/scripts/upgrade.php:119
 msgid "A regular deletion of old logs is recommended to keep omeka fluid."
 msgstr ""
 
-#: data/scripts/upgrade.php:142 Module.php:127
+#: data/scripts/upgrade.php:135
+msgid ""
+"For privacy (GDPR), the ip address of the visitors is now truncated in new "
+"logs and removed from logs older than 90 days. It can be modified in the "
+"config form of the module."
+msgstr ""
+
+#: data/scripts/upgrade.php:149 Module.php:156
 msgid ""
 "The directory \"{directory}\" is not writeable, so old logs cannot be "
 "archived."
 msgstr ""
 
-#: data/scripts/upgrade.php:219
+#: data/scripts/upgrade.php:226
 msgid ""
 "The job #{job_id} is still starting. It may need to be relaunched manually."
 msgstr ""
 
-#: data/scripts/upgrade.php:232
+#: data/scripts/upgrade.php:239
 msgid ""
 "A background job has been started to fix database indexes. Missing indexes: "
 "{list}."
 msgstr ""
 
-#: Module.php:280
+#: Module.php:355
 msgid ""
 "Last cron occurred on {date_time}. Next cron will occur after {date_time_2}."
+msgstr ""
+
+#: tests/LogTest/Job/DispatcherTest.php:82
+msgid "Message of the job."
 msgstr ""
 
 #: src/View/Helper/LogSearchFilters.php:33
@@ -316,64 +353,68 @@ msgstr ""
 msgid "The argument \"seconds\" is not set."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:77
+#: src/Job/ArchiveLogsJob.php:75
 msgid "The argument \"reference\" should be an array."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:85
+#: src/Job/ArchiveLogsJob.php:81
 msgid "The argument \"format\" should be \"tsv\", \"tsv_context\" or \"sql\"."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:205
+#: src/Job/ArchiveLogsJob.php:200
 msgid ""
 "Archive then delete specified logs older than {date_time} with params: "
 "severity = {severity}; reference = {references}."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:210
+#: src/Job/ArchiveLogsJob.php:205
 msgid ""
 "Archive then delete specified logs for all dates with params: severity = "
 "{severity}; reference = {references}."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:217
+#: src/Job/ArchiveLogsJob.php:212
 msgid ""
 "Delete specified logs older than {date_time} with params: severity = "
 "{severity}; reference = {references}."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:222
+#: src/Job/ArchiveLogsJob.php:217
 msgid ""
 "Delete specified logs for all dates with params: severity = {severity}; "
 "reference = {references}."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:238
+#: src/Job/ArchiveLogsJob.php:233
 msgid "No logs found matching criteria."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:244
+#: src/Job/ArchiveLogsJob.php:239
 msgid "Found {count} logs to process."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:272
+#: src/Job/ArchiveLogsJob.php:262
 msgid "The backup is available at {link} (size: {size} bytes)."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:284
+#: src/Job/ArchiveLogsJob.php:274
 msgid "Deleted {count} logs from database."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:337
+#: src/Job/ArchiveLogsJob.php:323
 msgid "Cannot open file {file} for writing. Process is stopped."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:517
+#: src/Job/ArchiveLogsJob.php:502
 msgid "The directory \"{path}\" is not writeable."
 msgstr ""
 
-#: src/Job/ArchiveLogsJob.php:528
+#: src/Job/ArchiveLogsJob.php:512
 msgid "The directory \"{path}\" is not writeable: {error}."
+msgstr ""
+
+#: src/Job/RemoveIpJob.php:46
+msgid "The ip address was removed from {count} logs older than {date}."
 msgstr ""
 
 #: src/Form/ConfigForm.php:15 src/Form/QuickSearchForm.php:20
@@ -397,75 +438,87 @@ msgid "Debug"
 msgstr ""
 
 #: src/Form/ConfigForm.php:30
-msgid "Archive or delete logs every x days (set 0 if you use the server cron)"
+msgid "IP address of the visitors in logs"
+msgstr ""
+
+#: src/Form/ConfigForm.php:32
+msgid "Truncated (last part masked)"
 msgstr ""
 
 #: src/Form/ConfigForm.php:46
-msgid "Age of logs to archive and/or delete (days)"
+msgid "Remove the IP address from logs older than x days (0 to keep it)"
 msgstr ""
 
 #: src/Form/ConfigForm.php:60
+msgid "Archive or delete logs every x days (set 0 if you use the server cron)"
+msgstr ""
+
+#: src/Form/ConfigForm.php:76
+msgid "Age of logs to archive and/or delete (days)"
+msgstr ""
+
+#: src/Form/ConfigForm.php:90
 msgid "Minimum severity to keep"
 msgstr ""
 
-#: src/Form/ConfigForm.php:67 src/Form/QuickSearchForm.php:42
+#: src/Form/ConfigForm.php:97 src/Form/QuickSearchForm.php:42
 msgid "Select minimum severity…"
 msgstr ""
 
-#: src/Form/ConfigForm.php:74
+#: src/Form/ConfigForm.php:104
 msgid "Delete logs with jobs (except errors)"
 msgstr ""
 
-#: src/Form/ConfigForm.php:75
+#: src/Form/ConfigForm.php:105
 msgid ""
 "When unchecked, logs associated with a job are preserved during archiving "
 "and deletion, unless their severity is info or debug."
 msgstr ""
 
-#: src/Form/ConfigForm.php:85
+#: src/Form/ConfigForm.php:115
 msgid "References to keep"
 msgstr ""
 
-#: src/Form/ConfigForm.php:86
+#: src/Form/ConfigForm.php:116
 msgid ""
 "Filter by reference patterns, one per line. Supports wildcards: \"easy-admin/"
 "check/*\" (starts with), \"*/process\" (ends with), \"my/reference\" "
 "(exact). Leave empty for archive all references."
 msgstr ""
 
-#: src/Form/ConfigForm.php:100
+#: src/Form/ConfigForm.php:130
 msgid "Archive old logs"
 msgstr ""
 
-#: src/Form/ConfigForm.php:110
+#: src/Form/ConfigForm.php:140
 msgid "Archive format"
 msgstr ""
 
-#: src/Form/ConfigForm.php:112
+#: src/Form/ConfigForm.php:142
 msgid "tsv"
 msgstr ""
 
-#: src/Form/ConfigForm.php:113
+#: src/Form/ConfigForm.php:143
 msgid "Tsv with context"
 msgstr ""
 
-#: src/Form/ConfigForm.php:114
+#: src/Form/ConfigForm.php:144
 msgid "sql"
 msgstr ""
 
-#: src/Form/ConfigForm.php:126
+#: src/Form/ConfigForm.php:156
 msgid "Compress archives (gzip)"
 msgstr ""
 
-#: src/Form/ConfigForm.php:136
+#: src/Form/ConfigForm.php:166
 msgid "Include log id"
 msgstr ""
 
-#: src/Form/ConfigForm.php:146
+#: src/Form/ConfigForm.php:176
 msgid "Translate messages (tsv)"
 msgstr ""
 
-#: src/Form/ConfigForm.php:159
+#: src/Form/ConfigForm.php:189
 msgid "Delete old logs"
 msgstr ""
 
