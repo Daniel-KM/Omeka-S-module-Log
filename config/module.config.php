@@ -335,6 +335,8 @@ return [
     ],
     'log' => [
         'config' => [
+            'log_ip' => 'truncated',
+
             'log_cron_days' => 180,
 
             'log_archive_days' => 180,

@@ -24,6 +24,23 @@ class ConfigForm extends Form
 
         $this
             ->add([
+                'name' => 'log_ip',
+                'type' => CommonElement\OptionalRadio::class,
+                'options' => [
+                    'label' => 'IP address of the visitors in logs', // @translate
+                    'value_options' => [
+                        'truncated' => 'Truncated (last part masked)', // @translate
+                        'full' => 'Full', // @translate
+                        'none' => 'None', // @translate
+                    ],
+                ],
+                'attributes' => [
+                    'id' => 'log_ip',
+                    'value' => 'truncated',
+                ],
+            ])
+
+            ->add([
                 'name' => 'log_cron_days',
                 'type' => CommonElement\OptionalNumber::class,
                 'options' => [

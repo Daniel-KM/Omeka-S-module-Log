@@ -317,8 +317,15 @@ class LoggerFactory implements FactoryInterface
     protected function addHttpRequestProcessor(ContainerInterface $services)
     {
         $request = $services->get('Request');
+        try {
+            $ipMode = (string) $services->get('Omeka\Settings')
+                ->get('log_ip', HttpRequestProcessor::IP_TRUNCATED);
+        } catch (\Throwable $e) {
+            $ipMode = HttpRequestProcessor::IP_TRUNCATED;
+        }
         return new HttpRequestProcessor(
-            $request instanceof HttpRequest ? $request : null
+            $request instanceof HttpRequest ? $request : null,
+            $ipMode
         );
     }
 }
